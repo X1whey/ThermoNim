@@ -1,10 +1,11 @@
 import SwiftUI
 
+@MainActor
 struct DashboardView: View {
     @StateObject private var viewModel: DashboardViewModel
 
-    init(viewModel: DashboardViewModel = DashboardViewModel()) {
-        _viewModel = StateObject(wrappedValue: viewModel)
+    init() {
+        _viewModel = StateObject(wrappedValue: DashboardViewModel())
     }
 
     var body: some View {

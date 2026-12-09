@@ -13,7 +13,9 @@ final class DashboardViewModel: ObservableObject {
 
     var temperatureEstimate: TemperatureEstimate { estimator.estimate(from: snapshot) }
 
-    init(deviceMonitor: DeviceMonitor = DeviceMonitor(), metricKitMonitor: MetricKitMonitor = MetricKitMonitor()) {
+    init(deviceMonitor: DeviceMonitor? = nil, metricKitMonitor: MetricKitMonitor? = nil) {
+        let deviceMonitor = deviceMonitor ?? DeviceMonitor()
+        let metricKitMonitor = metricKitMonitor ?? MetricKitMonitor()
         self.deviceMonitor = deviceMonitor
         self.metricKitMonitor = metricKitMonitor
         self.snapshot = deviceMonitor.snapshot

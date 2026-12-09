@@ -1,0 +1,99 @@
+name: iOS Unsigned Device IPA
+
+on:
+  push:
+    branches: ["**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-unsigned-ipa:
+    name: Build unsigned IPA for iOS Device
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Select and inspect Xcode
+        run: |
+          sudo xcode-select -s /Applications/Xcode.app/Contents/Developer
+          xcodebuild -version
+          xcodebuild -list -project ThermoNim.xcodeproj
+
+      - name: Archive for iOS Device without code signing
+        run: |
+          set -euo pipefail
+          xcodebuild \
+            -project ThermoNim.xcodeproj \
+            -scheme ThermoNim-Device \
+            -configuration Release-Device \
+            -destination 'generic/platform=iOS' \
+            -archivePath "$RUNNER_TEMP/ThermoNim.xcarchive" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            archive
+
+      - name: Package and verify unsigned device IPA
+        run: |
+          set -euo pipefail
+          ARCHIVE_PATH="$RUNNER_TEMP/ThermoNim.xcarchive"
+          APP_PATH="$ARCHIVE_PATH/Products/Applications/ThermoNim.app"
+          PACKAGE_ROOT="$RUNNER_TEMP/thermonim-ipa-package"
+          IPA_PATH="$GITHUB_WORKSPACE/build/ThermoNim.ipa"
+
+          if [[ ! -d "$APP_PATH" ]]; then
+            echo "::error::The iOS Device archive does not contain ThermoNim.app."
+            exit 1
+          fi
+          SIGNATURE_DIR="$(find "$APP_PATH" -type d -name _CodeSignature -print -quit)"
+          EMBEDDED_PROFILE="$(find "$APP_PATH" -type f -name embedded.mobileprovision -print -quit)"
+          if [[ -n "$EMBEDDED_PROFILE" || -n "$SIGNATURE_DIR" ]]; then
+            echo "::error::The archived app contains signing material; expected an unsigned app."
+            exit 1
+          fi
+
+          EXECUTABLE_NAME=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$APP_PATH/Info.plist")
+          EXECUTABLE_PATH="$APP_PATH/$EXECUTABLE_NAME"
+          if [[ ! -f "$EXECUTABLE_PATH" ]]; then
+            echo "::error::The archived app executable is missing."
+            exit 1
+          fi
+
+          BUILD_INFO="$(xcrun vtool -show-build "$EXECUTABLE_PATH")"
+          echo "$BUILD_INFO"
+          if grep -Eiq 'platform[[:space:]]+(IOSSIMULATOR|7)([[:space:]]|$)' <<< "$BUILD_INFO"; then
+            echo "::error::The archived executable targets iOS Simulator, not iOS Device."
+            exit 1
+          fi
+          if ! grep -Eiq 'platform[[:space:]]+(IOS|2)([[:space:]]|$)' <<< "$BUILD_INFO"; then
+            echo "::error::Could not confirm the executable targets iOS Device."
+            exit 1
+          fi
+
+          if /usr/bin/codesign -d "$APP_PATH" >/dev/null 2>&1 || /usr/bin/codesign -d "$EXECUTABLE_PATH" >/dev/null 2>&1; then
+            echo "::error::The app unexpectedly contains a code signature."
+            exit 1
+          fi
+
+          mkdir -p "$PACKAGE_ROOT/Payload" "$(dirname "$IPA_PATH")"
+          ditto "$APP_PATH" "$PACKAGE_ROOT/Payload/ThermoNim.app"
+          (cd "$PACKAGE_ROOT" && /usr/bin/zip -qry "$IPA_PATH" Payload)
+          /usr/bin/unzip -t "$IPA_PATH"
+          IPA_ENTRIES="$(/usr/bin/unzip -Z1 "$IPA_PATH")"
+          if ! grep -Fxq 'Payload/ThermoNim.app/Info.plist' <<< "$IPA_ENTRIES" || ! grep -Fxq "Payload/ThermoNim.app/$EXECUTABLE_NAME" <<< "$IPA_ENTRIES"; then
+            echo "::error::The IPA is missing the app Info.plist or executable."
+            exit 1
+          fi
+          echo "Created unsigned iOS Device IPA: $IPA_PATH"
+
+      - name: Upload unsigned IPA
+        uses: actions/upload-artifact@v7
+        with:
+          name: ThermoNim-unsigned-iOS-Device-${{ github.run_number }}
+          path: build/ThermoNim.ipa
+          if-no-files-found: error
+          retention-days: 30

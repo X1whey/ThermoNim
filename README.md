@@ -43,3 +43,17 @@ Workflow `.github/workflows/ios.yml` запускает сборку для iOS 
 ## Ограничения платформы
 
 `ProcessInfo.thermalState` возвращает состояния `nominal`, `fair`, `serious` и `critical`, а не градусы. MetricKit также не является датчиком температуры и присылает диагностику с задержкой. Приложение не использует приватные API и не показывает демонстрационные показания.
+
+## Неподписанный IPA для iOS Device (без локального Mac)
+
+Схема `ThermoNim-Device` использует отдельную конфигурацию `Release-Device`, предназначенную только для платформы `iphoneos`. Workflow `.github/workflows/ios-archive.yml` автоматически запускается при push и может быть запущен вручную в GitHub Actions на macOS runner; он выполняет `xcodebuild archive` с `CODE_SIGNING_ALLOWED=NO`, `CODE_SIGNING_REQUIRED=NO` и пустым `CODE_SIGN_IDENTITY`, затем упаковывает приложение из временного Archive в `Payload/ThermoNim.app` и сохраняет **только `ThermoNim.ipa`** как Actions Artifact на 30 дней. XCArchive используется лишь временно на runner и не загружается как готовый артефакт.
+
+Сертификат, provisioning profile, Apple Developer Account и GitHub Secrets для этой сборки не требуются. Локальный Mac пользователю также не нужен: сборку выполняет GitHub macOS runner. Workflow проверяет Mach-O build platform через `vtool` и завершится ошибкой, если это Simulator или платформу Device подтвердить не удастся; также проверяются структура IPA и отсутствие подписи/provisioning profile.
+
+### Запуск
+
+Каждый push в ветку создаёт отдельный Actions run и артефакт; ручной запуск через **Actions → iOS Unsigned Device IPA → Run workflow** появится после добавления workflow в default branch. Артефакт будет называться `ThermoNim-unsigned-iOS-Device-*` и содержать `ThermoNim.ipa`.
+
+### Важно об установке
+
+Этот IPA намеренно **не подписан** и не готов к прямой установке на iPhone. Его можно использовать как входной пакет только в стороннем sideloading-инструменте, который умеет сам повторно подписывать приложение; требования к Apple ID/подписи тогда определяет этот инструмент. Мы не обещаем установку без подписи, не встраиваем фиктивную подпись и не включаем Simulator-сборку в артефакт.
