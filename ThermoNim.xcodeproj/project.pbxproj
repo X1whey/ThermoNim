@@ -1,0 +1,83 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A10000000000000000000001 /* ThermoNimApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000001 /* ThermoNimApp.swift */; };
+		A10000000000000000000002 /* DeviceSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000002 /* DeviceSnapshot.swift */; };
+		A10000000000000000000003 /* TemperatureEstimate.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000003 /* TemperatureEstimate.swift */; };
+		A10000000000000000000004 /* MetricKitSummary.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000004 /* MetricKitSummary.swift */; };
+		A10000000000000000000005 /* DeviceMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000005 /* DeviceMonitor.swift */; };
+		A10000000000000000000006 /* MetricKitMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000006 /* MetricKitMonitor.swift */; };
+		A10000000000000000000007 /* TemperatureEstimator.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000007 /* TemperatureEstimator.swift */; };
+		A10000000000000000000008 /* DashboardViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000008 /* DashboardViewModel.swift */; };
+		A10000000000000000000009 /* DashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000009 /* DashboardView.swift */; };
+		A1000000000000000000000A /* GlassCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000000000000000000000A /* GlassCard.swift */; };
+		A1000000000000000000000B /* ThermalHistoryChart.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000000000000000000000B /* ThermalHistoryChart.swift */; };
+		A1000000000000000000000C /* MetricKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B1000000000000000000000D /* MetricKit.framework */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		B10000000000000000000001 /* ThermoNimApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThermoNimApp.swift; sourceTree = "<group>"; };
+		B10000000000000000000002 /* DeviceSnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceSnapshot.swift; sourceTree = "<group>"; };
+		B10000000000000000000003 /* TemperatureEstimate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TemperatureEstimate.swift; sourceTree = "<group>"; };
+		B10000000000000000000004 /* MetricKitSummary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MetricKitSummary.swift; sourceTree = "<group>"; };
+		B10000000000000000000005 /* DeviceMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceMonitor.swift; sourceTree = "<group>"; };
+		B10000000000000000000006 /* MetricKitMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MetricKitMonitor.swift; sourceTree = "<group>"; };
+		B10000000000000000000007 /* TemperatureEstimator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TemperatureEstimator.swift; sourceTree = "<group>"; };
+		B10000000000000000000008 /* DashboardViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardViewModel.swift; sourceTree = "<group>"; };
+		B10000000000000000000009 /* DashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardView.swift; sourceTree = "<group>"; };
+		B1000000000000000000000A /* GlassCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlassCard.swift; sourceTree = "<group>"; };
+		B1000000000000000000000B /* ThermalHistoryChart.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThermalHistoryChart.swift; sourceTree = "<group>"; };
+		B1000000000000000000000D /* MetricKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = MetricKit.framework; path = System/Library/Frameworks/MetricKit.framework; sourceTree = SDKROOT; };
+		B1000000000000000000000E /* ThermoNim.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ThermoNim.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		C10000000000000000000001 /* Frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (A1000000000000000000000C /* MetricKit.framework in Frameworks */, ); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		D10000000000000000000001 = {isa = PBXGroup; children = (D10000000000000000000002 /* ThermoNim */, D10000000000000000000003 /* Frameworks */, D10000000000000000000004 /* Products */, ); sourceTree = "<group>"; };
+		D10000000000000000000002 /* ThermoNim */ = {isa = PBXGroup; path = ThermoNim; sourceTree = "<group>"; children = (B10000000000000000000001 /* ThermoNimApp.swift */, D10000000000000000000005 /* Models */, D10000000000000000000006 /* Monitoring */, D10000000000000000000007 /* Services */, D10000000000000000000008 /* ViewModels */, D10000000000000000000009 /* Views */, ); };
+		D10000000000000000000005 /* Models */ = {isa = PBXGroup; path = Models; sourceTree = "<group>"; children = (B10000000000000000000002 /* DeviceSnapshot.swift */, B10000000000000000000003 /* TemperatureEstimate.swift */, B10000000000000000000004 /* MetricKitSummary.swift */, ); };
+		D10000000000000000000006 /* Monitoring */ = {isa = PBXGroup; path = Monitoring; sourceTree = "<group>"; children = (B10000000000000000000005 /* DeviceMonitor.swift */, ); };
+		D10000000000000000000007 /* Services */ = {isa = PBXGroup; path = Services; sourceTree = "<group>"; children = (B10000000000000000000006 /* MetricKitMonitor.swift */, B10000000000000000000007 /* TemperatureEstimator.swift */, ); };
+		D10000000000000000000008 /* ViewModels */ = {isa = PBXGroup; path = ViewModels; sourceTree = "<group>"; children = (B10000000000000000000008 /* DashboardViewModel.swift */, ); };
+		D10000000000000000000009 /* Views */ = {isa = PBXGroup; path = Views; sourceTree = "<group>"; children = (B10000000000000000000009 /* DashboardView.swift */, B1000000000000000000000A /* GlassCard.swift */, B1000000000000000000000B /* ThermalHistoryChart.swift */, ); };
+		D10000000000000000000003 /* Frameworks */ = {isa = PBXGroup; children = (B1000000000000000000000D /* MetricKit.framework */, ); name = Frameworks; sourceTree = "<group>"; };
+		D10000000000000000000004 /* Products */ = {isa = PBXGroup; children = (B1000000000000000000000E /* ThermoNim.app */, ); name = Products; sourceTree = "<group>"; };
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		E10000000000000000000001 /* ThermoNim */ = {isa = PBXNativeTarget; buildConfigurationList = F10000000000000000000002 /* Build configuration list for PBXNativeTarget "ThermoNim" */; buildPhases = (C10000000000000000000002 /* Sources */, C10000000000000000000001 /* Frameworks */, C10000000000000000000003 /* Resources */, ); buildRules = (); dependencies = (); name = ThermoNim; productName = ThermoNim; productReference = B1000000000000000000000E /* ThermoNim.app */; productType = "com.apple.product-type.application"; };
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		E10000000000000000000002 /* Project object */ = {isa = PBXProject; attributes = {BuildIndependentTargetsInParallel = 1; LastUpgradeCheck = 1600; TargetAttributes = {E10000000000000000000001 = {CreatedOnToolsVersion = 16.0; }; }; }; buildConfigurationList = F10000000000000000000001 /* Build configuration list for PBXProject "ThermoNim" */; compatibilityVersion = "Xcode 14.0"; developmentRegion = ru; hasScannedForEncodings = 0; knownRegions = (en, ru, Base, ); mainGroup = D10000000000000000000001; productRefGroup = D10000000000000000000004 /* Products */; projectDirPath = ""; projectRoot = ""; targets = (E10000000000000000000001 /* ThermoNim */, ); };
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		C10000000000000000000003 /* Resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		C10000000000000000000002 /* Sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (A10000000000000000000001 /* ThermoNimApp.swift in Sources */, A10000000000000000000002 /* DeviceSnapshot.swift in Sources */, A10000000000000000000003 /* TemperatureEstimate.swift in Sources */, A10000000000000000000004 /* MetricKitSummary.swift in Sources */, A10000000000000000000005 /* DeviceMonitor.swift in Sources */, A10000000000000000000006 /* MetricKitMonitor.swift in Sources */, A10000000000000000000007 /* TemperatureEstimator.swift in Sources */, A10000000000000000000008 /* DashboardViewModel.swift in Sources */, A10000000000000000000009 /* DashboardView.swift in Sources */, A1000000000000000000000A /* GlassCard.swift in Sources */, A1000000000000000000000B /* ThermalHistoryChart.swift in Sources */, ); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		F10000000000000000000001 /* Project configuration list */ = {isa = XCConfigurationList; buildConfigurations = (F10000000000000000000011 /* Debug */, F10000000000000000000012 /* Release */, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		F10000000000000000000002 /* Target configuration list */ = {isa = XCConfigurationList; buildConfigurations = (F10000000000000000000021 /* Debug */, F10000000000000000000022 /* Release */, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		F10000000000000000000011 /* Debug project */ = {isa = XCBuildConfiguration; buildSettings = {CLANG_ENABLE_MODULES = YES; IPHONEOS_DEPLOYMENT_TARGET = 18.0; SDKROOT = iphoneos; SWIFT_VERSION = 5.0; }; name = Debug; };
+		F10000000000000000000012 /* Release project */ = {isa = XCBuildConfiguration; buildSettings = {CLANG_ENABLE_MODULES = YES; IPHONEOS_DEPLOYMENT_TARGET = 18.0; SDKROOT = iphoneos; SWIFT_VERSION = 5.0; }; name = Release; };
+		F10000000000000000000021 /* Debug target */ = {isa = XCBuildConfiguration; buildSettings = {CODE_SIGN_STYLE = Automatic; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_KEY_CFBundleDisplayName = ThermoNim; INFOPLIST_KEY_UIUserInterfaceStyle = Dark; INFOPLIST_KEY_UILaunchScreen_Generation = YES; IPHONEOS_DEPLOYMENT_TARGET = 18.0; PRODUCT_BUNDLE_IDENTIFIER = app.thermonim.ThermoNim; PRODUCT_NAME = "$(TARGET_NAME)"; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; SWIFT_EMIT_LOC_STRINGS = YES; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = 1; }; name = Debug; };
+		F10000000000000000000022 /* Release target */ = {isa = XCBuildConfiguration; buildSettings = {CODE_SIGN_STYLE = Automatic; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_KEY_CFBundleDisplayName = ThermoNim; INFOPLIST_KEY_UIUserInterfaceStyle = Dark; INFOPLIST_KEY_UILaunchScreen_Generation = YES; IPHONEOS_DEPLOYMENT_TARGET = 18.0; PRODUCT_BUNDLE_IDENTIFIER = app.thermonim.ThermoNim; PRODUCT_NAME = "$(TARGET_NAME)"; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; SWIFT_EMIT_LOC_STRINGS = YES; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = 1; }; name = Release; };
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+	}
+	rootObject = E10000000000000000000002 /* Project object */;
+}
