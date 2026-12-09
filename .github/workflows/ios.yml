@@ -18,7 +18,22 @@ jobs:
           xcodebuild -version
           xcrun --sdk iphonesimulator --show-sdk-version
       - name: Verify project and scheme
-        run: xcodebuild -list -project ThermoNim.xcodeproj
+        shell: bash
+        run: |
+          set +e
+          xcodebuild -list -project ThermoNim.xcodeproj > /tmp/thermonim-list.log 2>&1
+          result=$?
+          cat /tmp/thermonim-list.log
+          if [[ $result -ne 0 ]]; then
+            python3 - <<'PY'
+          from pathlib import Path
+          lines = Path('/tmp/thermonim-list.log').read_text(errors='replace').splitlines()[-35:]
+          message = '\n'.join(lines)
+          message = message.replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A')
+          print(f'::error title=xcodebuild project listing failure details::{message}')
+          PY
+          fi
+          exit "$result"
       - name: Build for iOS Simulator
         shell: bash
         run: |
