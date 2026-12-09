@@ -50,7 +50,9 @@ jobs:
           if [[ $result -ne 0 ]]; then
             python3 - <<'PY'
           from pathlib import Path
-          lines = Path('/tmp/thermonim-xcodebuild.log').read_text(errors='replace').splitlines()[-35:]
+          all_lines = Path('/tmp/thermonim-xcodebuild.log').read_text(errors='replace').splitlines()
+          errors = [line for line in all_lines if ' error:' in line or line.lstrip().startswith('error:')]
+          lines = errors[-15:] + ['--- build log tail ---'] + all_lines[-20:]
           message = '\n'.join(lines)
           message = message.replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A')
           print(f'::error title=xcodebuild failure details::{message}')
